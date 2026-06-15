@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pre-class · Mobile Marketing Tactics &amp; Omnichannel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#221A2E; --ink-soft:#5A5168; --ink-faint:#8B8398;
+  --surface:#FBFAFF; --card:#FFFFFF;
+  --violet:#6C3FE0; --violet-deep:#4B27A6; --violet-tint:#F1ECFE;
+  --teal:#08B89D; --teal-tint:#E2F7F3;
+  --coral:#FF6A5A; --coral-tint:#FFEDEA;
+  --amber:#E8920C; --amber-tint:#FCF0DC;
+  --red:#E5484D;
+  --line:#ECE7F4; --shadow:0 6px 24px rgba(54,30,110,.08); --shadow-lg:0 14px 40px rgba(54,30,110,.14);
+  --r:18px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0; background:var(--surface); color:var(--ink);
+  font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif; line-height:1.62; -webkit-font-smoothing:antialiased;}
+.wrap{max-width:880px; margin:0 auto; padding:0 22px 90px;}
+h1,h2,h3,.disp{font-family:"Space Grotesk","Inter",sans-serif; letter-spacing:-.01em;}
+a{color:var(--violet-deep);}
+.eyebrow{font-family:"Space Grotesk",sans-serif; text-transform:uppercase; letter-spacing:.18em; font-size:.72rem; font-weight:600; color:var(--violet);}
+
+.hero{background:linear-gradient(150deg,#2B1B57 0%,#8A3FB0 56%,#FF6A5A 125%); color:#fff; border-radius:0 0 30px 30px; padding:40px 22px 46px; position:relative; overflow:hidden;}
+.hero .inner{max-width:880px; margin:0 auto; position:relative; z-index:2;}
+.hero .eyebrow{color:#FFD2CC;}
+.hero h1{font-size:2.25rem; line-height:1.12; margin:.5rem 0 .6rem; font-weight:700;}
+.hero p.lead{color:#F3E4F5; font-size:1.05rem; max-width:60ch; margin:0;}
+.badges{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px;}
+.badge{background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.22); color:#fff; padding:6px 13px; border-radius:999px; font-size:.8rem; font-weight:500; backdrop-filter:blur(4px);}
+.phone-glow{position:absolute; right:-70px; top:-60px; width:260px; height:260px; border-radius:50%; background:radial-gradient(circle,rgba(255,176,32,.5),transparent 65%); filter:blur(8px); z-index:1;}
+.phone-glow.two{right:120px; top:150px; width:180px; height:180px; background:radial-gradient(circle,rgba(8,184,157,.4),transparent 65%);}
+
+.outcomes{background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.20); border-radius:16px; padding:16px 18px; margin-top:22px;}
+.outcomes b{display:block; font-family:"Space Grotesk",sans-serif; font-size:.8rem; letter-spacing:.06em; text-transform:uppercase; color:#FFD2CC; margin-bottom:8px;}
+.outcomes ul{margin:0; padding-left:18px; color:#F6ECF7; font-size:.94rem;}
+.outcomes li{margin:3px 0;}
+
+section{margin-top:46px;}
+.sec-head{display:flex; align-items:center; gap:12px; margin-bottom:6px;}
+.sec-num{font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:.95rem; color:#fff; background:var(--violet); width:34px; height:34px; border-radius:11px; display:grid; place-items:center; flex:0 0 auto;}
+h2{font-size:1.5rem; margin:.1rem 0;}
+.sec-intro{color:var(--ink-soft); font-size:1.02rem; margin:.3rem 0 0;}
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:22px 24px;}
+.note{background:var(--violet-tint); border:1px solid #E4D8FB; border-radius:14px; padding:14px 16px; font-size:.95rem; color:#3C2C66;}
+.note .lbl{font-family:"Space Grotesk",sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.1em; font-size:.7rem; color:var(--violet); display:block; margin-bottom:4px;}
+
+/* push vs pull */
+.pp{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:18px;}
+.pp-card{border-radius:var(--r); padding:20px; box-shadow:var(--shadow);}
+.pp-card h3{margin:0 0 4px; font-size:1.1rem; display:flex; align-items:center; gap:8px;}
+.pp-card .sub{font-size:.74rem; text-transform:uppercase; letter-spacing:.08em; font-family:"Space Grotesk",sans-serif; opacity:.8;}
+.pp-card ul{margin:10px 0 0; padding-left:18px; font-size:.9rem;}
+.pp-card li{margin:5px 0;}
+.pp-push{background:linear-gradient(160deg,#EE5A5F,#C53438); color:#fff;}
+.pp-pull{background:linear-gradient(160deg,#0BAB91,#08866f); color:#fff;}
+
+/* six value cards */
+.six{display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin-top:18px;}
+.vcard{background:var(--card); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); padding:16px;}
+.vcard .ic{font-size:1.4rem;}
+.vcard b{font-family:"Space Grotesk",sans-serif; display:block; margin:6px 0 4px; font-size:.96rem;}
+.vcard p{margin:0; font-size:.83rem; color:var(--ink-soft);}
+.vcard .ex{display:block; margin-top:7px; font-size:.8rem; color:var(--violet-deep); background:var(--violet-tint); border-radius:9px; padding:6px 9px;}
+
+/* owned/paid/earned columns */
+.ope{display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin-top:18px;}
+.ope-col{border-radius:var(--r); padding:18px; color:#fff; box-shadow:var(--shadow);}
+.ope-col h3{margin:0; font-size:1.08rem;}
+.ope-col .tagline{font-size:.78rem; opacity:.85; font-family:"Space Grotesk",sans-serif;}
+.ope-col h4{font-family:"Space Grotesk",sans-serif; font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; margin:14px 0 5px; opacity:.85;}
+.ope-col ul{margin:0; padding-left:16px; font-size:.84rem;}
+.ope-col li{margin:3px 0;}
+.ope-owned{background:linear-gradient(160deg,#7B4EE6,#4B27A6);}
+.ope-paid{background:linear-gradient(160deg,#E8920C,#C2730A);}
+.ope-earned{background:linear-gradient(160deg,#0BAB91,#08866f);}
+
+/* journey table */
+.jtable{margin-top:16px; border:1px solid var(--line); border-radius:var(--r); overflow:hidden; box-shadow:var(--shadow);}
+.jrow{display:grid; grid-template-columns:150px 1fr; border-bottom:1px solid var(--line);}
+.jrow:last-child{border-bottom:none;}
+.jrow .stage{background:var(--violet-tint); padding:13px 15px; font-family:"Space Grotesk",sans-serif; font-weight:600; color:var(--violet-deep); font-size:.92rem;}
+.jrow .tp{padding:13px 15px; font-size:.88rem; color:var(--ink-soft);}
+
+/* nine types compact */
+.nine{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px;}
+.ntile{display:flex; gap:10px; align-items:flex-start; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:11px 13px; box-shadow:var(--shadow);}
+.ntile .nn{flex:0 0 auto; width:26px; height:26px; border-radius:8px; background:var(--coral); color:#fff; font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:.8rem; display:grid; place-items:center;}
+.ntile b{font-family:"Space Grotesk",sans-serif; font-size:.88rem;}
+.ntile span{font-size:.8rem; color:var(--ink-soft);}
+
+/* INTERACTIVE shell */
+.activity{background:var(--card); border:2px solid var(--violet-tint); border-radius:var(--r); box-shadow:var(--shadow); padding:22px 22px 24px; margin-top:18px;}
+.activity .a-top{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:4px;}
+.activity .a-title{font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:1.12rem; display:flex; align-items:center; gap:10px;}
+.a-icon{width:30px; height:30px; border-radius:9px; background:var(--violet); color:#fff; display:grid; place-items:center; font-size:.95rem;}
+.a-instr{color:var(--ink-soft); font-size:.92rem; margin:.2rem 0 14px;}
+.score-pill{font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:.85rem; background:var(--violet-tint); color:var(--violet-deep); padding:6px 13px; border-radius:999px; white-space:nowrap;}
+.btn{font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:.85rem; border:none; cursor:pointer; padding:9px 16px; border-radius:11px; background:var(--violet); color:#fff; transition:filter .15s ease, transform .1s ease;}
+.btn:hover{filter:brightness(1.06);} .btn:active{transform:scale(.97);}
+.btn.ghost{background:var(--violet-tint); color:var(--violet-deep);}
+.btn:disabled{opacity:.45; cursor:default;}
+.toolbar{display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; align-items:center;}
+.done-msg{font-size:.9rem; font-weight:600; color:var(--teal); font-family:"Space Grotesk",sans-serif;}
+
+/* progress bar */
+.pbar{height:9px; background:var(--violet-tint); border-radius:999px; overflow:hidden; margin:4px 0 14px;}
+.pbar i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--violet),var(--coral)); transition:width .35s ease;}
+.round-label{font-family:"Space Grotesk",sans-serif; font-size:.82rem; color:var(--ink-soft); margin-bottom:4px;}
+
+/* matcher */
+.match-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+.match-col h4{font-family:"Space Grotesk",sans-serif; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); margin:0 0 9px;}
+.opt{display:block; width:100%; text-align:left; border:1.5px solid var(--line); background:var(--surface); color:var(--ink); border-radius:12px; padding:11px 13px; margin-bottom:9px; cursor:pointer; font-size:.88rem; font-family:inherit; line-height:1.4; transition:all .14s ease;}
+.opt:hover:not(:disabled){border-color:var(--violet); background:#fff;}
+.opt:focus-visible{outline:3px solid #C9B8FF; outline-offset:2px;}
+.opt.sel{border-color:var(--violet); background:var(--violet-tint); box-shadow:0 0 0 3px rgba(108,63,224,.12);}
+.opt.matched{border-color:var(--teal); background:var(--teal-tint); color:#066b59; cursor:default;}
+.opt.matched::after{content:" ✓"; color:var(--teal); font-weight:700;}
+.opt.wrong{border-color:var(--red); background:var(--coral-tint); animation:shake .35s;}
+.opt:disabled{cursor:default;}
+.opt .pin{display:inline-block; font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:.72rem; color:#fff; background:var(--violet); border-radius:6px; padding:1px 7px; margin-right:7px; vertical-align:1px;}
+.opt.matched .pin{background:var(--teal);}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* sort */
+.legend{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px; font-size:.8rem;}
+.legend span{display:inline-flex; align-items:center; gap:6px; color:var(--ink-soft);}
+.legend i{width:14px; height:14px; border-radius:4px; display:inline-block;}
+.sort-item{display:flex; flex-wrap:wrap; align-items:center; gap:8px; border:1.5px solid var(--line); border-radius:12px; padding:11px 13px; margin-bottom:10px; background:var(--surface); font-size:.9rem;}
+.sort-item .txt{flex:1 1 220px; min-width:150px;}
+.cat-btns{display:flex; gap:6px; flex-wrap:wrap;}
+.cat-btn{font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:.78rem; border:1.5px solid var(--line); background:#fff; color:var(--ink-soft); padding:7px 12px; border-radius:9px; cursor:pointer; transition:all .13s ease;}
+.cat-btn:hover:not(:disabled){border-color:var(--violet); color:var(--violet);}
+.cat-btn:focus-visible{outline:3px solid #C9B8FF; outline-offset:2px;}
+.cat-btn.good{background:var(--teal); border-color:var(--teal); color:#fff;}
+.cat-btn.bad{background:var(--coral-tint); border-color:var(--red); color:var(--red); animation:shake .35s;}
+.cat-btn:disabled{cursor:default;}
+.verdict{margin-left:auto; font-size:.8rem; font-weight:600; font-family:"Space Grotesk",sans-serif;}
+.verdict.ok{color:var(--teal);}
+
+/* mcq */
+.mcq{border-bottom:1px solid var(--line); padding:16px 0;}
+.mcq:last-child{border-bottom:none;}
+.mcq .q{font-weight:600; margin:0 0 11px; font-size:.97rem;}
+.mcq .q .qn{color:var(--violet); font-family:"Space Grotesk",sans-serif; margin-right:6px;}
+.choice{display:block; width:100%; text-align:left; border:1.5px solid var(--line); background:var(--surface); color:var(--ink); border-radius:11px; padding:10px 13px; margin-bottom:8px; cursor:pointer; font-size:.9rem; font-family:inherit; transition:all .13s ease;}
+.choice:hover:not(:disabled){border-color:var(--violet);}
+.choice:focus-visible{outline:3px solid #C9B8FF; outline-offset:2px;}
+.choice.correct{border-color:var(--teal); background:var(--teal-tint); color:#066b59; font-weight:600;}
+.choice.incorrect{border-color:var(--red); background:var(--coral-tint); color:var(--red);}
+.choice:disabled{cursor:default;}
+.explain{font-size:.86rem; color:var(--ink-soft); background:var(--violet-tint); border-radius:10px; padding:10px 13px; margin-top:4px; display:none;}
+.explain.show{display:block;}
+.explain b{color:var(--violet-deep);}
+
+.refs{font-size:.82rem; color:var(--ink-soft);}
+.refs h3{font-size:.95rem; color:var(--ink);}
+.refs ul{padding-left:18px; margin:8px 0 0;}
+.refs li{margin:5px 0;}
+.bring{background:linear-gradient(150deg,#2B1B57,#8A3FB0); color:#fff; border-radius:var(--r); padding:22px 24px; margin-top:30px;}
+.bring b{font-family:"Space Grotesk",sans-serif; font-size:1.1rem; display:block; margin-bottom:6px;}
+.bring p{margin:0; color:#F3E4F5; font-size:.95rem;}
+
+@media (max-width:680px){
+  .hero h1{font-size:1.8rem;}
+  .pp,.six,.ope,.match-grid,.nine{grid-template-columns:1fr;}
+  .jrow{grid-template-columns:110px 1fr;}
+  .wrap{padding:0 16px 70px;}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none !important; transition:none !important; scroll-behavior:auto !important;}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="phone-glow"></div>
+  <div class="phone-glow two"></div>
+  <div class="inner">
+    <div class="eyebrow">MKTG1419 · Week 10 · Pre-class Activity</div>
+    <h1>Mobile Marketing Tactics &amp; Omnichannel</h1>
+    <p class="lead">Learn the toolkit of mobile marketing — from push vs pull, to the owned/paid/earned tactic map, to weaving it all into one omnichannel journey. Then match 35 tactics to real Vietnamese examples. All quizzes are self-marked.</p>
+    <div class="badges">
+      <span class="badge">⏱ ~30 min read</span>
+      <span class="badge">🧩 4 interactive activities</span>
+      <span class="badge">🔗 35-pair matching game</span>
+    </div>
+    <div class="outcomes">
+      <b>By the end you should be able to</b>
+      <ul>
+        <li>Tell push marketing apart from pull marketing</li>
+        <li>Classify tactics as owned, paid or earned channels</li>
+        <li>Recognise key mobile technologies (AI, AR, QR, wallets, super apps…)</li>
+        <li>Explain omnichannel and map mobile touchpoints across the journey</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- SECTION 0: PUSH VS PULL -->
+  <section>
+    <div class="sec-head"><div class="sec-num">0</div><h2>Push vs pull marketing</h2></div>
+    <p class="sec-intro">Every tactic leans one of two ways (Dushinski, n.d.). The difference is <b>permission</b>.</p>
+    <div class="pp">
+      <div class="pp-card pp-push">
+        <span class="sub">Brand reaches out — no permission</span>
+        <h3>📢 Push</h3>
+        <ul>
+          <li>An ad interrupting your mobile video</li>
+          <li>An unexpected auto-generated email</li>
+          <li>A text from an unlisted number</li>
+        </ul>
+      </div>
+      <div class="pp-card pp-pull">
+        <span class="sub">Content the customer wants</span>
+        <h3>🧲 Pull</h3>
+        <ul>
+          <li>A mobile site good enough that they visit it</li>
+          <li>A newsletter they choose to sign up for</li>
+          <li>A discount offered in exchange for permission to text</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: SIX WAYS TO PROVIDE VALUE -->
+  <section>
+    <div class="sec-head"><div class="sec-num">1</div><h2>Six ways to provide value with mobile</h2></div>
+    <p class="sec-intro">Good mobile marketing gives something back (Dushinski, n.d.). Examples use Vietnamese brands.</p>
+    <div class="six">
+      <div class="vcard"><span class="ic">📍</span><b>Location-specific info</b><p>Maps, directions, store photos, local search keywords.</p><span class="ex">Grab Maps showing the nearest open pharmacy</span></div>
+      <div class="vcard"><span class="ic">⏰</span><b>Timely knowledge</b><p>Price, availability, readiness or travel alerts.</p><span class="ex">VietJet alert: fare just dropped on your route</span></div>
+      <div class="vcard"><span class="ic">✅</span><b>Make life easier</b><p>Solve a real problem in the customer's day.</p><span class="ex">MoMo auto-paying your electricity bill on time</span></div>
+      <div class="vcard"><span class="ic">🎁</span><b>Financial incentive</b><p>Coupons, offers, loyalty — but don't overdo it.</p><span class="ex">ShopeeFood voucher for your next lunch order</span></div>
+      <div class="vcard"><span class="ic">🎮</span><b>Entertainment</b><p>Games, trivia, contests, scavenger hunts.</p><span class="ex">Shopee's in-app farm/shake mini-games</span></div>
+      <div class="vcard"><span class="ic">💬</span><b>Connection</b><p>Via social and messaging apps.</p><span class="ex">A brand's Zalo Official Account for support</span></div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: OWNED / PAID / EARNED -->
+  <section>
+    <div class="sec-head"><div class="sec-num">2</div><h2>The tactics map: owned, paid &amp; earned</h2></div>
+    <p class="sec-intro">Mobile tactics span messaging, apps, geolocation, AI and cross-channel platforms. A simple way to classify them is by who controls the channel.</p>
+    <div class="ope">
+      <div class="ope-col ope-owned">
+        <h3>Owned</h3><div class="tagline">Brand controls it</div>
+        <h4>Direct</h4>
+        <ul><li>Mobile-optimised website</li><li>Mobile app &amp; super apps</li><li>Push notifications</li><li>Voice calls</li></ul>
+        <h4>Technology-enabled</h4>
+        <ul><li>Chatbots &amp; AI</li><li>AR / VR / 360° video</li><li>Wearables</li><li>QR codes</li></ul>
+        <h4>Transactional</h4>
+        <ul><li>mCommerce</li><li>Mobile payment &amp; wallet</li><li>Loyalty schemes</li><li>m-coupons</li></ul>
+      </div>
+      <div class="ope-col ope-paid">
+        <h3>Paid</h3><div class="tagline">Brand pays to reach</div>
+        <h4>Paid reach</h4>
+        <ul><li>In-app display ads</li><li>Mobile-web display ads</li><li>Mobile-gaming ads</li><li>Mobile social ads</li><li>Location-based ads (LBA)</li><li>Offline events, mobile-linked</li></ul>
+        <h4>Permission-based</h4>
+        <ul><li>Opt-in SMS / MMS / email</li></ul>
+      </div>
+      <div class="ope-col ope-earned">
+        <h3>Earned</h3><div class="tagline">Audience-driven, unpaid</div>
+        <h4>Social / organic</h4>
+        <ul><li>Mentions &amp; shares</li><li>User-generated content (UGC)</li><li>Contests that spread</li><li>Check-ins &amp; real-time mapping</li></ul>
+      </div>
+    </div>
+    <div class="note" style="margin-top:18px;">
+      <span class="lbl">Key technologies to know</span>
+      <b>Super app</b> — one app, many services on a shared payment platform (Grab, MoMo, Be). <b>AI</b> — personalises recommendations from your behaviour. <b>AR</b> overlays digital content on the real world; <b>VR/360°</b> replaces it. <b>QR code</b> bridges offline → mobile and is a <em>pull</em> tool (you choose to scan).
+    </div>
+  </section>
+
+  <!-- SECTION 3: NINE MESSAGE TYPES -->
+  <section>
+    <div class="sec-head"><div class="sec-num">3</div><h2>Nine types of mobile message</h2></div>
+    <p class="sec-intro">Different jobs need different messages (Grennan, 2016).</p>
+    <div class="nine">
+      <div class="ntile"><span class="nn">1</span><div><b>Promotional</b><br><span>Spread deals — "Buy 1 Get 1 this weekend!"</span></div></div>
+      <div class="ntile"><span class="nn">2</span><div><b>Transactional</b><br><span>Confirm actions — "Your order is ready."</span></div></div>
+      <div class="ntile"><span class="nn">3</span><div><b>Onboarding</b><br><span>Teach the app — "Earn points with every order."</span></div></div>
+      <div class="ntile"><span class="nn">4</span><div><b>Opt-in priming</b><br><span>Ask at the right moment — "Turn on deal alerts?"</span></div></div>
+      <div class="ntile"><span class="nn">5</span><div><b>Triggered</b><br><span>Automate from behaviour — "We miss you, 10% off."</span></div></div>
+      <div class="ntile"><span class="nn">6</span><div><b>Dynamic content</b><br><span>Personalise live — "Hi Mai, your usual latte ☕."</span></div></div>
+      <div class="ntile"><span class="nn">7</span><div><b>Activity</b><br><span>Encourage sharing — "Tag us for rewards."</span></div></div>
+      <div class="ntile"><span class="nn">8</span><div><b>Location-based</b><br><span>Nearby offers — "Near Landmark 81? 15% off."</span></div></div>
+      <div class="ntile"><span class="nn">9</span><div><b>Re-permission</b><br><span>Win back consent — "Re-enable alerts for 10% off."</span></div></div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: OMNICHANNEL -->
+  <section>
+    <div class="sec-head"><div class="sec-num">4</div><h2>Omnichannel marketing</h2></div>
+    <p class="sec-intro">Omnichannel manages every touchpoint so people experience the brand as <b>one unified journey</b>, not separate channels. Mobile is the "glue" connecting online and offline (Melero et al., 2016).</p>
+    <div class="pp" style="margin-top:16px;">
+      <div class="pp-card" style="background:var(--surface); border:1px solid var(--line); color:var(--ink); box-shadow:var(--shadow);">
+        <span class="sub" style="color:var(--ink-faint)">Many channels, siloed</span>
+        <h3 style="color:var(--ink)">Multichannel</h3>
+        <p style="margin:8px 0 0; font-size:.9rem; color:var(--ink-soft);">App, website and store each run on their own — your cart on the app doesn't show up in-store.</p>
+      </div>
+      <div class="pp-card" style="background:var(--violet-tint); border:1px solid #E4D8FB; color:#33245F; box-shadow:var(--shadow);">
+        <span class="sub" style="color:var(--violet)">Interconnected, consistent</span>
+        <h3 style="color:var(--violet-deep)">Omnichannel</h3>
+        <p style="margin:8px 0 0; font-size:.9rem;">Browse on the app, buy on mobile, collect in-store, get after-sales by push — one seamless journey.</p>
+      </div>
+    </div>
+
+    <h3 style="margin:26px 0 0; font-size:1.05rem;">Mobile touchpoints across the journey</h3>
+    <div class="jtable">
+      <div class="jrow"><div class="stage">Awareness</div><div class="tp">Social, mobile ads, email on the phone, app store</div></div>
+      <div class="jrow"><div class="stage">Consideration</div><div class="tp">Mobile site/app browsing, reviews, social media, SMS info</div></div>
+      <div class="jrow"><div class="stage">Purchase</div><div class="tp">In-app checkout, mobile wallet, click-and-collect in the app</div></div>
+      <div class="jrow"><div class="stage">Post-purchase</div><div class="tp">Push notifications, email, in-app loyalty, social customer care</div></div>
+    </div>
+    <div class="note" style="margin-top:16px;">
+      <span class="lbl">Local example · Thế Giới Di Động</span>
+      You see a phone on its mobile site (awareness), read app reviews (consideration), reserve online and pick up at a nearby store (purchase + click-and-collect), then get warranty reminders by app push (post-purchase) — the same brand, one connected journey. Globally, Sephora is the textbook omnichannel benchmark.
+    </div>
+  </section>
+
+  <!-- ACTIVITY A: 35-PAIR MATCH (rounds) -->
+  <section>
+    <div class="activity">
+      <div class="a-top">
+        <div class="a-title"><span class="a-icon">🔗</span> Activity A · Match tactic to example</div>
+        <div class="score-pill" id="scoreBM">0 / 35 matched</div>
+      </div>
+      <p class="a-instr">35 tactics to match, played in 7 quick rounds of 5. Tap a tactic on the left, then tap the Vietnamese example on the right. Correct pairs lock in green.</p>
+      <div class="round-label" id="roundLabel">Round 1 of 7</div>
+      <div class="pbar"><i id="pbarFill"></i></div>
+      <div class="match-grid">
+        <div class="match-col"><h4>Mobile marketing tactic</h4><div id="BM-terms"></div></div>
+        <div class="match-col"><h4>Vietnamese example</h4><div id="BM-defs"></div></div>
+      </div>
+      <div class="toolbar">
+        <button class="btn" id="nextRound" onclick="MM.nextRound()" disabled>Next round →</button>
+        <button class="btn ghost" onclick="MM.resetBig()">↺ Start over</button>
+        <span class="done-msg" id="doneBM"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVITY B: PUSH/PULL SORT -->
+  <section>
+    <div class="activity">
+      <div class="a-top">
+        <div class="a-title"><span class="a-icon">📥</span> Activity B · Push or pull?</div>
+        <div class="score-pill" id="scoreP">0 / 8 sorted</div>
+      </div>
+      <p class="a-instr">Read each tactic and tap Push or Pull. Remember: push = no permission, pull = the customer chose it.</p>
+      <div class="legend">
+        <span><i style="background:#EE5A5F"></i>Push</span>
+        <span><i style="background:#0BAB91"></i>Pull</span>
+      </div>
+      <div id="P-items"></div>
+      <div class="toolbar"><button class="btn ghost" onclick="MM.resetSort('P')">↺ Reset</button><span class="done-msg" id="doneP"></span></div>
+    </div>
+  </section>
+
+  <!-- ACTIVITY C: OWNED/PAID/EARNED SORT -->
+  <section>
+    <div class="activity">
+      <div class="a-top">
+        <div class="a-title"><span class="a-icon">🗂️</span> Activity C · Owned, paid or earned?</div>
+        <div class="score-pill" id="scoreO">0 / 9 sorted</div>
+      </div>
+      <p class="a-instr">Classify each channel. Owned = brand controls it · Paid = brand pays · Earned = the audience drives it.</p>
+      <div class="legend">
+        <span><i style="background:#7B4EE6"></i>Owned</span>
+        <span><i style="background:#E8920C"></i>Paid</span>
+        <span><i style="background:#0BAB91"></i>Earned</span>
+      </div>
+      <div id="O-items"></div>
+      <div class="toolbar"><button class="btn ghost" onclick="MM.resetSort('O')">↺ Reset</button><span class="done-msg" id="doneO"></span></div>
+    </div>
+  </section>
+
+  <!-- ACTIVITY D: OMNICHANNEL MCQ -->
+  <section>
+    <div class="activity">
+      <div class="a-top">
+        <div class="a-title"><span class="a-icon">✅</span> Activity D · Omnichannel quick checks</div>
+        <div class="score-pill" id="scoreC">0 / 4 answered</div>
+      </div>
+      <p class="a-instr">Pick the best answer for instant feedback.</p>
+      <div id="C-mcq"></div>
+    </div>
+  </section>
+
+  <!-- BRING TO CLASS -->
+  <div class="bring">
+    <b>Bring to class 💬</b>
+    <p>Choose a Vietnamese brand you use (not Highlands Coffee). List one owned, one paid and one earned tactic it uses on mobile, and describe how its app could turn a multichannel experience into a true omnichannel one. We'll workshop these in the tutorial.</p>
+  </div>
+
+  <!-- REFERENCES -->
+  <section class="refs">
+    <h3>Key references</h3>
+    <ul>
+      <li>Dushinski, K. (n.d.). <em>The Mobile Marketing Handbook.</em></li>
+      <li>Grennan, P. (2016). Types of mobile marketing messages.</li>
+      <li>Melero, I., Sese, F. J. &amp; Verhoef, P. C. (2016). Recasting the customer experience in today's omni-channel environment. <em>Universia Business Review.</em></li>
+      <li>Prud'homme, D. &amp; Tong, S. (2023); Hasselwander &amp; Weiss (2025) — on super apps.</li>
+      <li>Van Esch, P. &amp; Black, J. S. (2021) — AI in mobile marketing.</li>
+    </ul>
+    <p style="margin-top:12px;">Read beyond these bullets — review the full reference list in your Week 10 lecture and tutorial notes.</p>
+  </section>
+
+</div>
+
+<script>
+const MM = (function(){
+  function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+  /* ===== 35-PAIR MATCH (7 rounds) ===== */
+  const bigPairs = [
+    {t:"Mobile-optimised website", d:"Tiki's site auto-fits a phone screen — no zooming or sideways scrolling"},
+    {t:"Mobile app", d:"The Coffee House app for ordering ahead and collecting Bean points"},
+    {t:"Super app", d:"Grab bundling rides, food, delivery and payments in one app"},
+    {t:"In-app push notification", d:"ShopeeFood pinging \u201CYour order is on the way\u201D"},
+    {t:"Voice call via mobile", d:"A VietJet agent phoning to confirm your flight booking"},
+
+    {t:"Chatbot on a mobile site", d:"Techcombank's automated chat answering balance questions 24/7"},
+    {t:"Artificial intelligence (AI)", d:"Shopee recommending products based on what you browsed"},
+    {t:"Augmented reality (AR)", d:"A cosmetics app letting you \u201Ctry on\u201D lipstick via your camera"},
+    {t:"QR code", d:"Scanning a VNPAY-QR code at a qu\u00E1n to pay instantly"},
+    {t:"Wearable technology", d:"A smartwatch syncing steps to an app to unlock rewards"},
+
+    {t:"mCommerce", d:"Buying a phone on Th\u1EBF Gi\u1EDBi Di \u0110\u1ED9ng entirely from your handset"},
+    {t:"Mobile payment (NFC)", d:"Tapping your phone on a store terminal to pay"},
+    {t:"Mobile wallet", d:"Storing cards, paying bills and sending money in MoMo"},
+    {t:"Mobile loyalty scheme", d:"Earning and redeeming points in WinMart's \u201CWIN\u201D app"},
+    {t:"Mobile coupon (m-coupon)", d:"A Lazada voucher code applied at checkout"},
+
+    {t:"In-app display advertising", d:"A banner ad appearing inside the Zalo app"},
+    {t:"Mobile-gaming advertising", d:"A rewarded video between rounds of Li\u00EAn Qu\u00E2n Mobile"},
+    {t:"Mobile social advertising", d:"A sponsored post in your Facebook feed on your phone"},
+    {t:"Location-based advertising (LBA)", d:"An offer pushed as you walk near Vincom Center"},
+    {t:"Opt-in SMS / email", d:"Texts you get only after ticking \u201Cyes, send me deals\u201D"},
+
+    {t:"Earned UGC", d:"Customers posting #review videos of a c\u00E0 ph\u00EA shop on TikTok, unprompted"},
+    {t:"Triggered message", d:"A win-back push: \u201CWe miss you \u2014 10% off if you order today\u201D"},
+    {t:"Onboarding message", d:"App tutorial screens teaching new users how to earn points"},
+    {t:"Dynamic content", d:"An in-app banner greeting you by name with \u201Cyour usual order\u201D"},
+    {t:"Click-and-collect (omnichannel)", d:"Ordering on the app and picking up in-store at B\u00E1ch H\u00F3a Xanh"},
+
+    {t:"VR / 360\u00B0 video", d:"A property app offering a 360\u00B0 virtual walkthrough of an apartment"},
+    {t:"Mobile-web display advertising", d:"A banner ad on the VnExpress site in your phone browser"},
+    {t:"Offline event, mobile-linked", d:"Checking in at a brand's mall pop-up via its app to join a lucky draw"},
+    {t:"Earned check-in", d:"A customer checking in at a c\u00E0 ph\u00EA shop on Facebook so friends see it"},
+    {t:"Branded content (video tutorial)", d:"A skincare brand's how-to clips that customers search for and watch"},
+
+    {t:"Promotional message", d:"An SMS blast: \u201CFlash sale this weekend \u2014 up to 50% off!\u201D"},
+    {t:"Transactional message", d:"An e-receipt email: \u201CPayment received \u2014 thanks for your order\u201D"},
+    {t:"Opt-in priming message", d:"A pop-up after your first order: \u201CTurn on notifications for flash deals?\u201D"},
+    {t:"Activity (social) message", d:"An in-app prompt: \u201CTag us on Instagram for a chance to win\u201D"},
+    {t:"Re-permission message", d:"A reactivation email: \u201CRe-enable alerts and get 10% off\u201D"}
+  ];
+  const ROUND=5, TOTAL=bigPairs.length, ROUNDS=Math.ceil(TOTAL/ROUND);
+  let bm={order:null, round:0, total:0, inRound:0, sel:null};
+
+  function startBig(){ bm={order:shuffle(bigPairs.map((p,i)=>i)), round:0, total:0, inRound:0, sel:null}; renderRound(); }
+  function renderRound(){
+    const tw=document.getElementById("BM-terms"), dw=document.getElementById("BM-defs");
+    tw.innerHTML=""; dw.innerHTML=""; bm.inRound=0; bm.sel=null;
+    const slice=bm.order.slice(bm.round*ROUND,(bm.round+1)*ROUND);
+    slice.forEach(idx=>{
+      const b=document.createElement("button"); b.className="opt"; b.type="button"; b.dataset.idx=idx;
+      b.innerHTML=bigPairs[idx].t; b.onclick=()=>bmTerm(b,idx); tw.appendChild(b);
+    });
+    shuffle(slice).forEach(idx=>{
+      const b=document.createElement("button"); b.className="opt"; b.type="button"; b.dataset.idx=idx;
+      b.textContent=bigPairs[idx].d; b.onclick=()=>bmDef(b,idx); dw.appendChild(b);
+    });
+    document.getElementById("roundLabel").textContent="Round "+(bm.round+1)+" of "+ROUNDS;
+    document.getElementById("nextRound").disabled=true;
+    bmScore();
+  }
+  function bmTerm(btn,idx){
+    if(btn.classList.contains("matched"))return;
+    document.querySelectorAll('#BM-terms .opt').forEach(o=>o.classList.remove('sel'));
+    if(bm.sel===idx){bm.sel=null;return;}
+    bm.sel=idx; btn.classList.add('sel');
+  }
+  function bmDef(btn,idx){
+    if(btn.classList.contains("matched"))return;
+    if(bm.sel===null){flash(btn);return;}
+    const tb=document.querySelector('#BM-terms .opt[data-idx="'+bm.sel+'"]');
+    if(bm.sel===idx){
+      tb.classList.remove('sel'); tb.classList.add('matched'); tb.disabled=true;
+      btn.classList.add('matched'); btn.disabled=true;
+      bm.sel=null; bm.inRound++; bm.total++; bmScore();
+      if(bm.inRound===Math.min(ROUND, bm.order.slice(bm.round*ROUND,(bm.round+1)*ROUND).length)){
+        if(bm.round < ROUNDS-1){
+          document.getElementById("nextRound").disabled=false;
+          document.getElementById("doneBM").textContent="✓ Round done — hit Next round";
+        } else {
+          document.getElementById("doneBM").textContent="🎉 All 35 matched — brilliant!";
+        }
+      }
+    } else {
+      btn.classList.add('wrong'); tb.classList.add('wrong');
+      setTimeout(()=>{btn.classList.remove('wrong');tb.classList.remove('wrong','sel');},380); bm.sel=null;
+    }
+  }
+  function bmScore(){
+    document.getElementById("scoreBM").textContent=bm.total+' / '+TOTAL+' matched';
+    document.getElementById("pbarFill").style.width=(bm.total/TOTAL*100)+'%';
+    if(bm.total<TOTAL && document.getElementById("doneBM").textContent.indexOf("Round done")<0){
+      // keep done message until round completes
+    }
+  }
+  function nextRound(){ if(bm.round<ROUNDS-1){bm.round++; document.getElementById("doneBM").textContent=""; renderRound();} }
+  function resetBig(){ document.getElementById("doneBM").textContent=""; startBig(); }
+  function flash(b){b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),380);}
+
+  /* ===== SORTS (generic categories) ===== */
+  const sorts = {
+    P: { cats:["Push","Pull"], scoreId:"scoreP", doneId:"doneP", wrapId:"P-items",
+      items: shuffle([
+        {txt:"An ad interrupts your mobile video mid-clip.", a:"Push"},
+        {txt:"You visit a brand's mobile site because a friend recommended it.", a:"Pull"},
+        {txt:"A text arrives from an unlisted number you never signed up with.", a:"Push"},
+        {txt:"You sign up for a brand's email newsletter.", a:"Pull"},
+        {txt:"You search for and watch a brand's how-to video.", a:"Pull"},
+        {txt:"An auto-generated promo email lands without you asking.", a:"Push"},
+        {txt:"You scan a QR code on a poster to get product info.", a:"Pull"},
+        {txt:"You give permission to receive deal texts in return for a discount.", a:"Pull"}
+      ]) },
+    O: { cats:["Owned","Paid","Earned"], scoreId:"scoreO", doneId:"doneO", wrapId:"O-items",
+      items: shuffle([
+        {txt:"A brand's own mobile app", a:"Owned"},
+        {txt:"A banner ad bought inside another app", a:"Paid"},
+        {txt:"Customers sharing your post on their own feeds", a:"Earned"},
+        {txt:"Push notifications from your app", a:"Owned"},
+        {txt:"A sponsored placement in a mobile game", a:"Paid"},
+        {txt:"User-generated review videos no one paid for", a:"Earned"},
+        {txt:"Your QR-code payment page", a:"Owned"},
+        {txt:"Location-based ads served near a store", a:"Paid"},
+        {txt:"Check-ins customers post at your venue", a:"Earned"}
+      ]) }
+  };
+  function buildSort(key){
+    const s=sorts[key]; const wrap=document.getElementById(s.wrapId); wrap.innerHTML=""; s.done=0;
+    s.items.forEach(it=>{
+      const row=document.createElement("div"); row.className="sort-item";
+      const txt=document.createElement("div"); txt.className="txt"; txt.textContent=it.txt;
+      const btns=document.createElement("div"); btns.className="cat-btns";
+      s.cats.forEach(c=>{
+        const cb=document.createElement("button"); cb.className="cat-btn"; cb.type="button"; cb.textContent=c;
+        cb.onclick=()=>answerSort(key,row,cb,it,c); btns.appendChild(cb);
+      });
+      const v=document.createElement("span"); v.className="verdict";
+      row.appendChild(txt); row.appendChild(btns); row.appendChild(v); wrap.appendChild(row);
+    });
+    sortScore(key);
+  }
+  function answerSort(key,row,cb,it,c){
+    const s=sorts[key];
+    if(row.classList.contains("done"))return;
+    if(c===it.a){
+      cb.classList.add("good"); row.classList.add("done");
+      row.querySelectorAll(".cat-btn").forEach(b=>b.disabled=true);
+      const v=row.querySelector(".verdict"); v.textContent="✓ Correct"; v.classList.add("ok");
+      s.done=(s.done||0)+1; sortScore(key);
+    } else { cb.classList.add("bad"); setTimeout(()=>cb.classList.remove("bad"),380); }
+  }
+  function sortScore(key){
+    const s=sorts[key]; const n=s.items.length;
+    document.getElementById(s.scoreId).textContent=(s.done||0)+' / '+n+' sorted';
+    document.getElementById(s.doneId).textContent=(s.done===n)?'🎉 All sorted correctly!':'';
+  }
+  function resetSort(key){ sorts[key].items=shuffle(sorts[key].items); buildSort(key); }
+
+  /* ===== MCQ ===== */
+  const mcq=[
+    {q:"What best describes <em>omnichannel</em> marketing?",
+     opts:["Using as many channels as possible, run separately","Channels interconnected into one consistent, seamless journey","Only marketing through a mobile app","Replacing physical stores with online ones"], correct:1,
+     exp:"<b>Interconnected &amp; consistent.</b> Multichannel uses many siloed channels; omnichannel links them so the brand feels like one journey (Melero et al., 2016)."},
+    {q:"In an omnichannel journey, mobile is often described as the…",
+     opts:["Final sales channel only","\u201Cglue\u201D connecting online and offline","Same thing as a TV ad","Replacement for customer service"], correct:1,
+     exp:"<b>The \u201Cglue.\u201D</b> Apps, web, SMS, push and social connect online and offline across the whole journey."},
+    {q:"\u201CClick-and-collect in the app\u201D is a mobile touchpoint at which stage?",
+     opts:["Awareness","Consideration","Purchase","It is not a touchpoint"], correct:2,
+     exp:"<b>Purchase.</b> Alongside in-app checkout and mobile wallet, click-and-collect sits at the purchase stage."},
+    {q:"A QR code is considered a <em>pull</em> tactic because…",
+     opts:["The brand forces it onto the screen","The customer chooses to scan it","It only works on desktops","It is always a paid ad"], correct:1,
+     exp:"<b>The customer chooses to scan it</b> to request information — that opt-in is what makes it pull, not push."}
+  ];
+  let mcqDone=0; const answered=new Set();
+  function buildMCQ(){
+    const wrap=document.getElementById("C-mcq"); wrap.innerHTML=""; mcqDone=0; answered.clear();
+    mcq.forEach((m,qi)=>{
+      const box=document.createElement("div"); box.className="mcq";
+      const q=document.createElement("p"); q.className="q"; q.innerHTML='<span class="qn">Q'+(qi+1)+'.</span>'+m.q; box.appendChild(q);
+      m.opts.forEach((opt,oi)=>{
+        const c=document.createElement("button"); c.className="choice"; c.type="button"; c.innerHTML=opt;
+        c.onclick=()=>answerMCQ(box,c,m,oi,qi); box.appendChild(c);
+      });
+      const ex=document.createElement("div"); ex.className="explain"; ex.innerHTML=m.exp; box.appendChild(ex);
+      wrap.appendChild(box);
+    });
+    document.getElementById("scoreC").textContent="0 / "+mcq.length+" answered";
+  }
+  function answerMCQ(box,btn,m,oi,qi){
+    if(oi===m.correct){
+      btn.classList.add("correct"); box.querySelectorAll(".choice").forEach(c=>c.disabled=true);
+      box.querySelector(".explain").classList.add("show");
+      if(!answered.has(qi)){answered.add(qi); mcqDone++; document.getElementById("scoreC").textContent=mcqDone+" / "+mcq.length+" answered";}
+    } else { btn.classList.add("incorrect"); btn.disabled=true; }
+  }
+
+  document.addEventListener("DOMContentLoaded",()=>{
+    startBig(); buildSort("P"); buildSort("O"); buildMCQ();
+  });
+  return {nextRound, resetBig, resetSort};
+})();
+</script>
+</body>
+</html>
